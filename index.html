@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Adwait &amp; Siddhi — Wedding Invitation | Jan 25–26, 2027</title>
+
+  <!-- WhatsApp / Social Link Preview Meta Tags -->
+  <meta property="og:title" content="Adwait &amp; Siddhi — Wedding Invitation" />
+  <meta property="og:description" content="Together with their families, Adwait &amp; Siddhi cordially invite you to celebrate their wedding on January 25 &amp; 26, 2027 at Racca’s Green Square, Nashik." />
+  <meta property="og:image" content="1.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2A1A10" />
+
+  <!-- Heritage Fonts for Floating UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --espresso: #2A1A10;
+      --deep-brown: #3B2618;
+      --maroon: #6E1E1E;
+      --bronze: #8C6239;
+      --gold-light: #E8D3B0;
+      --parchment: #F6ECDC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--espresso);
+      font-family: 'Lora', Georgia, serif;
+      color: var(--parchment);
+      overflow: hidden;
+    }
+
+    /* Ambient blurred backdrop on wide screens */
+    .ambient-bg {
+      position: fixed;
+      inset: -20px;
+      background-image: url('1.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.32) saturate(1.1);
+      z-index: 0;
+      transition: background-image 0.7s ease;
+    }
+
+    /* Subtle floating golden dust canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* Vertical snap scroll container */
+    .deck-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .deck-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* 9:16 Card Frame */
+    .card-frame {
+      position: relative;
+      height: 100dvh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      max-width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      background: #1e120a;
+    }
+
+    @media (max-aspect-ratio: 9/16) {
+      .card-frame {
+        width: 100vw;
+        height: auto;
+        max-height: 100dvh;
+      }
+    }
+
+    .card-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform: scale(1.01);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .slide.active .card-frame img {
+      transform: scale(1);
+    }
+
+    /* Clickable Hotspot directly over "Maps" on Slide 2 */
+    .maps-hotspot {
+      position: absolute;
+      top: 47.5%;
+      left: 60%;
+      width: 33%;
+      height: 7.5%;
+      z-index: 20;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .maps-hotspot:hover, .maps-hotspot:focus-visible {
+      background: rgba(110, 30, 30, 0.08);
+      box-shadow: 0 0 0 1.5px rgba(140, 98, 57, 0.45);
+    }
+
+    /* Interactive Action Pill on Slide 2 & Slide 6 */
+    .card-cta-bar {
+      position: absolute;
+      bottom: 3.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      width: 88%;
+      pointer-events: auto;
+    }
+
+    .heritage-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(42, 26, 16, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 211, 176, 0.55);
+      color: var(--parchment);
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .heritage-btn:hover {
+      background: rgba(110, 30, 30, 0.94);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .heritage-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Top Floating Audio Toggle */
+    .audio-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 40;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(42, 26, 16, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 211, 176, 0.45);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .audio-btn:hover {
+      transform: scale(1.06);
+      background: rgba(110, 30, 30, 0.9);
+    }
+    .audio-btn.hidden {
+      display: none;
+    }
+
+    /* Vertical Pagination Dots */
+    .page-nav {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 5px;
+      border-radius: 999px;
+      background: rgba(42, 26, 16, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 211, 176, 0.75);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.25s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.3);
+      box-shadow: 0 0 8px rgba(232, 211, 176, 0.8);
+    }
+
+    /* Swipe Hint on Slide 1 */
+    .swipe-hint {
+      position: absolute;
+      bottom: 2.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(42, 26, 16, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(232, 211, 176, 0.35);
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+      animation: floatPulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.85; }
+      50% { transform: translate(-50%, -5px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Blurred Background -->
+  <div class="ambient-bg" id="ambientBg"></div>
+
+  <!-- Subtle Floating Gold Dust -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Optional Background Music (Place music.mp3 in same repo folder to activate) -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="audio-btn" id="audioToggle" title="Play / Pause Wedding Music" aria-label="Toggle Wedding Music">
+    <svg id="iconMuted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <svg id="iconPlaying" style="display:none;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <!-- Side Page Navigation Dots -->
+  <nav class="page-nav" aria-label="Invitation Pages">
+    <button class="nav-dot active" data-index="0" aria-label="Page 1: Cover"></button>
+    <button class="nav-dot" data-index="1" aria-label="Page 2: Venue &amp; Dates"></button>
+    <button class="nav-dot" data-index="2" aria-label="Page 3: Seemant Pujan &amp; Haldi"></button>
+    <button class="nav-dot" data-index="3" aria-label="Page 4: Sangeet"></button>
+    <button class="nav-dot" data-index="4" aria-label="Page 5: Shubha Vivah"></button>
+    <button class="nav-dot" data-index="5" aria-label="Page 6: Blessings"></button>
+  </nav>
+
+  <!-- Main 6-Page Scrollable Story Deck -->
+  <main class="deck-container" id="deck">
+
+    <!-- PAGE 1: Cover Invitation -->
+    <section class="slide active" data-bg="1.jpg">
+      <div class="card-frame">
+        <img src="1.jpg" alt="Adwait and Siddhi Wedding Invitation Cover" />
+        <div class="swipe-hint">
+          <span>Swipe Up</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: Venue & Dates (With Clickable Maps Hotspot & Action Button) -->
+    <section class="slide" data-bg="2.jpg">
+      <div class="card-frame">
+        <img src="2.jpg" alt="Venue: Racca's Green Square, Nashik — January 25 & 26, 2027" />
+
+        <!-- Invisible Clickable Hotspot Directly Over "Maps" Text on Scroll -->
+        <a
+          class="maps-hotspot"
+          href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Racca's Green Square, Nashik in Google Maps"
+          title="Open Venue in Google Maps"
+        ></a>
+
+        <!-- Floating Interactive Bar -->
+        <div class="card-cta-bar">
+          <a
+            class="heritage-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Google Maps
+          </a>
+          <button class="heritage-btn" id="saveDateBtn2" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Save Dates
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: Seemant Pujan & Haldi -->
+    <section class="slide" data-bg="3.jpg">
+      <div class="card-frame">
+        <img src="3.jpg" alt="Seemant Pujan 25th Jan 2 pm & Haldi 25th Jan 4 pm" />
+      </div>
+    </section>
+
+    <!-- PAGE 4: Sangeet -->
+    <section class="slide" data-bg="4.jpg">
+      <div class="card-frame">
+        <img src="4.jpg" alt="An Evening of Music — Sangeet 25th Jan 7 pm" />
+      </div>
+    </section>
+
+    <!-- PAGE 5: Shubha Vivah (Muhurat) -->
+    <section class="slide" data-bg="5.jpg">
+      <div class="card-frame">
+        <img src="5.jpg" alt="Shubha Vivah — 26th Jan 6:15 pm Goraj Muhurat" />
+      </div>
+    </section>
+
+    <!-- PAGE 6: Closing Blessings -->
+    <section class="slide" data-bg="6.jpg">
+      <div class="card-frame">
+        <img src="6.jpg" alt="With love and blessings — We Look Forward to Celebrating With You" />
+        <div class="card-cta-bar">
+          <a
+            class="heritage-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Venue Map
+          </a>
+          <button class="heritage-btn" id="saveDateBtn6" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Add to Calendar
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.nav-dot'));
+    const ambientBg = document.getElementById('ambientBg');
+
+    // Update active slide, dots, and ambient background on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = slides.indexOf(entry.target);
+          slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+          const bg = entry.target.getAttribute('data-bg');
+          if (bg) ambientBg.style.backgroundImage = `url('${bg}')`;
+        }
+      });
+    }, { root: deck, threshold: 0.6 });
+
+    slides.forEach((slide) => observer.observe(slide));
+
+    // Dot click navigation
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-index'));
+        slides[idx].scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Keyboard Up/Down navigation
+    window.addEventListener('keydown', (e) => {
+      const currentIdx = slides.findIndex((s) => s.classList.contains('active'));
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        if (currentIdx < slides.length - 1) slides[currentIdx + 1].scrollIntoView({ behavior: 'smooth' });
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        if (currentIdx > 0) slides[currentIdx - 1].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Generate & download .ics calendar file for Jan 25–26, 2027
+    function downloadCalendarInvite() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Adwait & Siddhi Wedding//EN',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'SUMMARY:Adwait & Siddhi — Pre-Wedding Ceremonies (Seemant Pujan, Haldi & Sangeet)',
+        'DTSTART:20270125T083000Z',
+        'DTEND:20270125T173000Z',
+        'LOCATION:Racca\'s Green Square, Makhmalabad Road, Juna Gangapur Naka, Professor Colony, Nashik, Maharashtra',
+        'DESCRIPTION:Seemant Pujan (2:00 PM), Haldi (4:00 PM), and Sangeet (7:00 PM) at Racca\'s Green Square, Nashik.',
+        'END:VEVENT',
+        'BEGIN:VEVENT',
+        'SUMMARY:Adwait & Siddhi — Shubha Vivah (Wedding Ceremony)',
+        'DTSTART:20270126T124500Z',
+        'DTEND:20270126T163000Z',
+        'LOCATION:Racca\'s Green Square, Makhmalabad Road, Juna Gangapur Naka, Professor Colony, Nashik, Maharashtra',
+        'DESCRIPTION:Shubha Vivah of Chi. Adwait & Chi. Sau. Ka. Siddhi — Goraj Muhurat at 6:15 PM at Racca\'s Green Square, Nashik.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Adwait_Siddhi_Wedding_2027.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('saveDateBtn2').addEventListener('click', downloadCalendarInvite);
+    document.getElementById('saveDateBtn6').addEventListener('click', downloadCalendarInvite);
+
+    // Optional background audio controller (hides automatically if music.mp3 isn't uploaded)
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    const iconMuted = document.getElementById('iconMuted');
+    const iconPlaying = document.getElementById('iconPlaying');
+    let isPlaying = false;
+
+    bgMusic.addEventListener('error', () => {
+      audioToggle.classList.add('hidden');
+    }, true);
+
+    audioToggle.addEventListener('click', async () => {
+      try {
+        if (!isPlaying) {
+          await bgMusic.play();
+          isPlaying = true;
+          iconMuted.style.display = 'none';
+          iconPlaying.style.display = 'block';
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          iconMuted.style.display = 'block';
+          iconPlaying.style.display = 'none';
+        }
+      } catch (err) {
+        audioToggle.classList.add('hidden');
+      }
+    });
+
+    // Subtle floating golden dust particles
+    const canvas = document.getElementById('petals-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.1 + 0.7,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: Math.random() * 0.35 + 0.15,
+        alpha: Math.random() * 0.45 + 0.15
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y > canvas.height) { p.y = -5; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width) p.x = 0;
+        if (p.x < 0) p.x = canvas.width;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 211, 176, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
