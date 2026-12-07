@@ -6,25 +6,25 @@
   <title>Adwait &amp; Siddhi — Wedding Invitation | Jan 25–26, 2027</title>
 
   <!-- WhatsApp / Social Link Preview Meta Tags -->
-  <meta property="og:title" content="Adwait &amp; Siddhi — Wedding Invitation" />
-  <meta property="og:description" content="Together with their families, Adwait &amp; Siddhi cordially invite you to celebrate their wedding on January 25 &amp; 26, 2027 at Racca’s Green Square, Nashik." />
-  <meta property="og:image" content="1.jpg" />
+  <meta property="og:title" content="Adwait &amp; Siddhi — Shubha Vivah | Jan 25–26, 2027" />
+  <meta property="og:description" content="Together with their families, Adwait &amp; Siddhi cordially invite you to celebrate their wedding at Racca’s Green Square, Nashik." />
+  <meta property="og:image" content="https://adwaitparasnis.github.io/adwait-weds-siddhi/1.jpg" />
+  <meta property="og:url" content="https://adwaitparasnis.github.io/adwait-weds-siddhi/" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#2A1A10" />
+  <meta name="theme-color" content="#24150C" />
 
-  <!-- Heritage Fonts for Floating UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --espresso: #2A1A10;
-      --deep-brown: #3B2618;
+      --espresso: #1E1109;
+      --deep-brown: #2F1D11;
       --maroon: #6E1E1E;
-      --bronze: #8C6239;
-      --gold-light: #E8D3B0;
-      --parchment: #F6ECDC;
+      --bronze: #9C7144;
+      --gold: #E8D3B0;
+      --parchment: #F7EFE2;
     }
 
     * {
@@ -32,453 +32,726 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
     html, body {
       width: 100%;
       height: 100%;
-      background-color: var(--espresso);
+      background: var(--espresso);
       font-family: 'Lora', Georgia, serif;
       color: var(--parchment);
       overflow: hidden;
     }
 
-    /* Ambient blurred backdrop on wide screens */
+    /* Ambient blurred backdrop for desktop/tablet */
     .ambient-bg {
       position: fixed;
-      inset: -20px;
+      inset: -24px;
       background-image: url('1.jpg');
       background-size: cover;
       background-position: center;
-      filter: blur(28px) brightness(0.32) saturate(1.1);
+      filter: blur(30px) brightness(0.3) saturate(1.15);
       z-index: 0;
-      transition: background-image 0.7s ease;
+      transition: background-image 0.9s ease;
     }
 
-    /* Subtle floating golden dust canvas */
-    #petals-canvas {
+    /* Floating golden particles canvas */
+    #gold-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 25;
+      z-index: 30;
     }
 
-    /* Vertical snap scroll container */
-    .deck-container {
+    /* Main Viewport Centering */
+    .stage {
       position: relative;
       z-index: 10;
-      width: 100%;
+      width: 100vw;
       height: 100dvh;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-    .deck-container::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide {
-      width: 100%;
-      height: 100dvh;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
     }
 
-    /* 9:16 Card Frame */
-    .card-frame {
+    /* 9:16 Video Frame */
+    .video-frame {
       position: relative;
       height: 100dvh;
       width: auto;
       aspect-ratio: 9 / 16;
       max-width: 100vw;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      background: #180E07;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
       overflow: hidden;
-      background: #1e120a;
     }
 
     @media (max-aspect-ratio: 9/16) {
-      .card-frame {
+      .video-frame {
         width: 100vw;
         height: auto;
         max-height: 100dvh;
       }
     }
 
-    .card-frame img {
+    /* Top Story-Style Segmented Progress Bar */
+    .progress-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .progress-track {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(247, 239, 226, 0.28);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #D6B076, #FFF1D6);
+      border-radius: 99px;
+      box-shadow: 0 0 8px rgba(232, 211, 176, 0.7);
+    }
+
+    /* Top Controls Bar (Play/Pause + Audio + Slide Counter) */
+    .top-controls {
+      position: absolute;
+      top: 24px;
+      left: 14px;
+      right: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .chapter-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(30, 17, 9, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 211, 176, 0.35);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .control-group {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(30, 17, 9, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 211, 176, 0.45);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(110, 30, 30, 0.92);
+      transform: scale(1.06);
+    }
+
+    /* Animated Slides Stack */
+    .slides-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s;
+      overflow: hidden;
+    }
+
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+
+    .scene.prev {
+      opacity: 0;
+      visibility: visible;
+      z-index: 1;
+    }
+
+    .scene img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-      transform: scale(1.01);
-      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      will-change: transform;
     }
 
-    .slide.active .card-frame img {
-      transform: scale(1);
+    /* Distinct Cinematic Ken Burns Motion per Scene */
+    .scene.active.motion-zoom-in img {
+      animation: kenBurnsIn 8.5s ease-out forwards;
+    }
+    .scene.active.motion-zoom-out img {
+      animation: kenBurnsOut 8.5s ease-out forwards;
+    }
+    .scene.active.motion-pan-up img {
+      animation: kenBurnsPanUp 8.5s ease-out forwards;
+    }
+    .scene.active.motion-pan-down img {
+      animation: kenBurnsPanDown 8.5s ease-out forwards;
+    }
+    .scene.paused img {
+      animation-play-state: paused !important;
     }
 
-    /* Clickable Hotspot directly over "Maps" on Slide 2 */
+    @keyframes kenBurnsIn {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.075) translate3d(0, -1%, 0); }
+    }
+    @keyframes kenBurnsOut {
+      0% { transform: scale(1.075) translate3d(0, -1%, 0); }
+      100% { transform: scale(1.0) translate3d(0, 0, 0); }
+    }
+    @keyframes kenBurnsPanUp {
+      0% { transform: scale(1.06) translate3d(0, 1.8%, 0); }
+      100% { transform: scale(1.06) translate3d(0, -1.8%, 0); }
+    }
+    @keyframes kenBurnsPanDown {
+      0% { transform: scale(1.06) translate3d(0, -1.8%, 0); }
+      100% { transform: scale(1.06) translate3d(0, 1.8%, 0); }
+    }
+
+    /* Warm Light Shimmer Overlay on Scene Transitions */
+    .golden-sheen {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 232, 185, 0.22), transparent 68%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .golden-sheen.flash {
+      animation: sheenPulse 1.1s ease-out;
+    }
+    @keyframes sheenPulse {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    /* Left/Right Tap Zones for Previous / Next Slide */
+    .tap-zone {
+      position: absolute;
+      top: 68px;
+      bottom: 76px;
+      width: 28%;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .tap-left { left: 0; }
+    .tap-right { right: 0; }
+
+    /* Clickable Hotspot over "Maps" on Slide 2 */
     .maps-hotspot {
       position: absolute;
       top: 47.5%;
       left: 60%;
       width: 33%;
       height: 7.5%;
-      z-index: 20;
+      z-index: 28;
       cursor: pointer;
       border-radius: 8px;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
-    }
-    .maps-hotspot:hover, .maps-hotspot:focus-visible {
-      background: rgba(110, 30, 30, 0.08);
-      box-shadow: 0 0 0 1.5px rgba(140, 98, 57, 0.45);
     }
 
-    /* Interactive Action Pill on Slide 2 & Slide 6 */
-    .card-cta-bar {
+    /* Bottom Persistent Interactive Action Bar */
+    .bottom-bar {
       position: absolute;
-      bottom: 3.2%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 22;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 40;
       display: flex;
-      gap: 10px;
       align-items: center;
       justify-content: center;
-      width: 88%;
-      pointer-events: auto;
+      gap: 8px;
     }
 
-    .heritage-btn {
+    .action-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 16px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(42, 26, 16, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(232, 211, 176, 0.55);
+      background: rgba(30, 17, 9, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(232, 211, 176, 0.52);
       color: var(--parchment);
       font-family: 'Cinzel', serif;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-decoration: none;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
     }
 
-    .heritage-btn:hover {
+    .action-pill:hover {
       background: rgba(110, 30, 30, 0.94);
-      border-color: var(--gold-light);
+      border-color: var(--gold);
       transform: translateY(-1px);
     }
 
-    .heritage-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
+    /* Tap-to-Start Welcome Curtain (Unlocks Audio + Full Animation cleanly on Mobile) */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, rgba(24, 14, 7, 0.45) 0%, rgba(24, 14, 7, 0.82) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 36px 24px 54px;
+      text-align: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+      cursor: pointer;
     }
 
-    /* Top Floating Audio Toggle */
-    .audio-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 40;
-      width: 40px;
-      height: 40px;
+    .start-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-emblem {
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      background: rgba(42, 26, 16, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(232, 211, 176, 0.45);
-      color: var(--gold-light);
+      background: rgba(110, 30, 30, 0.92);
+      border: 1.5px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    .audio-btn:hover {
-      transform: scale(1.06);
-      background: rgba(110, 30, 30, 0.9);
-    }
-    .audio-btn.hidden {
-      display: none;
+      margin-bottom: 16px;
+      box-shadow: 0 0 0 10px rgba(232, 211, 176, 0.14), 0 12px 32px rgba(0, 0, 0, 0.65);
+      animation: emblemPulse 2.2s infinite ease-in-out;
     }
 
-    /* Vertical Pagination Dots */
-    .page-nav {
-      position: fixed;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 35;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 8px 5px;
-      border-radius: 999px;
-      background: rgba(42, 26, 16, 0.45);
-      backdrop-filter: blur(6px);
+    @keyframes emblemPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 8px rgba(232, 211, 176, 0.14), 0 12px 32px rgba(0, 0, 0, 0.65); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(232, 211, 176, 0.04), 0 14px 36px rgba(0, 0, 0, 0.75); }
     }
 
-    .nav-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(232, 211, 176, 0.75);
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.25s ease;
-    }
-
-    .nav-dot.active {
-      background: var(--gold-light);
-      transform: scale(1.3);
-      box-shadow: 0 0 8px rgba(232, 211, 176, 0.8);
-    }
-
-    /* Swipe Hint on Slide 1 */
-    .swipe-hint {
-      position: absolute;
-      bottom: 2.2%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 22;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(42, 26, 16, 0.72);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(232, 211, 176, 0.35);
-      color: var(--gold-light);
+    .start-title {
       font-family: 'Cinzel', serif;
-      font-size: 10px;
-      letter-spacing: 0.14em;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
       text-transform: uppercase;
-      pointer-events: none;
-      animation: floatPulse 2.2s infinite ease-in-out;
+      margin-bottom: 6px;
     }
 
-    @keyframes floatPulse {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.85; }
-      50% { transform: translate(-50%, -5px); opacity: 1; }
+    .start-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--parchment);
+      opacity: 0.9;
+    }
+
+    /* Replay Overlay at End of 45s Video */
+    .replay-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 45;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(30, 17, 9, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+    .replay-badge.visible {
+      display: inline-flex;
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Blurred Background -->
   <div class="ambient-bg" id="ambientBg"></div>
+  <canvas id="gold-canvas"></canvas>
 
-  <!-- Subtle Floating Gold Dust -->
-  <canvas id="petals-canvas"></canvas>
-
-  <!-- Optional Background Music (Place music.mp3 in same repo folder to activate) -->
-  <audio id="bgMusic" loop preload="none">
+  <!-- 45-Second Soundtrack -->
+  <audio id="bgMusic" preload="auto">
     <source src="music.mp3" type="audio/mpeg" />
   </audio>
-  <button class="audio-btn" id="audioToggle" title="Play / Pause Wedding Music" aria-label="Toggle Wedding Music">
-    <svg id="iconMuted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-    <svg id="iconPlaying" style="display:none;" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-    </svg>
-  </button>
 
-  <!-- Side Page Navigation Dots -->
-  <nav class="page-nav" aria-label="Invitation Pages">
-    <button class="nav-dot active" data-index="0" aria-label="Page 1: Cover"></button>
-    <button class="nav-dot" data-index="1" aria-label="Page 2: Venue &amp; Dates"></button>
-    <button class="nav-dot" data-index="2" aria-label="Page 3: Seemant Pujan &amp; Haldi"></button>
-    <button class="nav-dot" data-index="3" aria-label="Page 4: Sangeet"></button>
-    <button class="nav-dot" data-index="4" aria-label="Page 5: Shubha Vivah"></button>
-    <button class="nav-dot" data-index="5" aria-label="Page 6: Blessings"></button>
-  </nav>
+  <main class="stage">
+    <div class="video-frame" id="videoFrame">
 
-  <!-- Main 6-Page Scrollable Story Deck -->
-  <main class="deck-container" id="deck">
-
-    <!-- PAGE 1: Cover Invitation -->
-    <section class="slide active" data-bg="1.jpg">
-      <div class="card-frame">
-        <img src="1.jpg" alt="Adwait and Siddhi Wedding Invitation Cover" />
-        <div class="swipe-hint">
-          <span>Swipe Up</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 12 15 18 9"></polyline>
+      <!-- Tap-to-Open Curtain (Starts 45s Animated Video + Music Together) -->
+      <div class="start-overlay" id="startOverlay">
+        <div class="play-emblem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#F7EFE2" stroke="#F7EFE2" stroke-width="1.5">
+            <polygon points="7 4 20 12 7 20 7 4"></polygon>
           </svg>
         </div>
+        <div class="start-title">Tap to Play Invitation</div>
+        <div class="start-sub">Adwait &amp; Siddhi • January 25–26, 2027</div>
       </div>
-    </section>
 
-    <!-- PAGE 2: Venue & Dates (With Clickable Maps Hotspot & Action Button) -->
-    <section class="slide" data-bg="2.jpg">
-      <div class="card-frame">
-        <img src="2.jpg" alt="Venue: Racca's Green Square, Nashik — January 25 & 26, 2027" />
+      <!-- 6-Segment Story Progress Bar -->
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-track" data-idx="0"><div class="progress-fill"></div></div>
+        <div class="progress-track" data-idx="1"><div class="progress-fill"></div></div>
+        <div class="progress-track" data-idx="2"><div class="progress-fill"></div></div>
+        <div class="progress-track" data-idx="3"><div class="progress-fill"></div></div>
+        <div class="progress-track" data-idx="4"><div class="progress-fill"></div></div>
+        <div class="progress-track" data-idx="5"><div class="progress-fill"></div></div>
+      </div>
 
-        <!-- Invisible Clickable Hotspot Directly Over "Maps" Text on Scroll -->
+      <!-- Top Chapter Label & Video Controls -->
+      <div class="top-controls">
+        <div class="chapter-pill" id="chapterLabel">1 / 6 • Shubha Vivah</div>
+        <div class="control-group">
+          <button class="icon-btn" id="playPauseBtn" title="Play / Pause" aria-label="Play or Pause">
+            <svg id="pauseIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+            <svg id="playIcon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+          </button>
+          <button class="icon-btn" id="muteBtn" title="Mute / Unmute" aria-label="Toggle Sound">
+            <svg id="soundOnIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="soundOffIcon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Golden Transition Sheen -->
+      <div class="golden-sheen" id="goldenSheen"></div>
+
+      <!-- 6 Animated Scenes (Total = 45.0 Seconds) -->
+      <div class="slides-layer" id="slidesLayer">
+        <div class="scene active motion-zoom-in" data-duration="7000" data-title="1 / 6 • Invitation" data-bg="1.jpg">
+          <img src="1.jpg" alt="Adwait and Siddhi Wedding Invitation" />
+        </div>
+        <div class="scene motion-pan-up" data-duration="7500" data-title="2 / 6 • Venue & Dates" data-bg="2.jpg">
+          <img src="2.jpg" alt="Venue: Racca's Green Square, Nashik" />
+          <a
+            class="maps-hotspot"
+            href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Venue in Google Maps"
+          ></a>
+        </div>
+        <div class="scene motion-zoom-out" data-duration="7000" data-title="3 / 6 • Seemant Pujan & Haldi" data-bg="3.jpg">
+          <img src="3.jpg" alt="Seemant Pujan & Haldi — Jan 25" />
+        </div>
+        <div class="scene motion-pan-down" data-duration="7000" data-title="4 / 6 • Sangeet Night" data-bg="4.jpg">
+          <img src="4.jpg" alt="Sangeet — Jan 25, 7 PM" />
+        </div>
+        <div class="scene motion-zoom-in" data-duration="9000" data-title="5 / 6 • Shubha Vivah" data-bg="5.jpg">
+          <img src="5.jpg" alt="Shubha Vivah — Jan 26, 6:15 PM Goraj Muhurat" />
+        </div>
+        <div class="scene motion-zoom-out" data-duration="7500" data-title="6 / 6 • Blessings" data-bg="6.jpg">
+          <img src="6.jpg" alt="With Love and Blessings" />
+        </div>
+      </div>
+
+      <!-- Tap Left / Right to Scrub Scenes -->
+      <div class="tap-zone tap-left" id="tapPrev" title="Previous Slide"></div>
+      <div class="tap-zone tap-right" id="tapNext" title="Next Slide"></div>
+
+      <!-- Replay Button after 45s Finale -->
+      <button class="replay-badge" id="replayBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        Watch Again
+      </button>
+
+      <!-- Always-Clickable Venue & Calendar Actions -->
+      <div class="bottom-bar">
         <a
-          class="maps-hotspot"
+          class="action-pill"
           href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Open Racca's Green Square, Nashik in Google Maps"
-          title="Open Venue in Google Maps"
-        ></a>
-
-        <!-- Floating Interactive Bar -->
-        <div class="card-cta-bar">
-          <a
-            class="heritage-btn"
-            href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            Google Maps
-          </a>
-          <button class="heritage-btn" id="saveDateBtn2" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            Save Dates
-          </button>
-        </div>
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Venue Maps
+        </a>
+        <button class="action-pill" id="calendarBtn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Save Dates
+        </button>
       </div>
-    </section>
 
-    <!-- PAGE 3: Seemant Pujan & Haldi -->
-    <section class="slide" data-bg="3.jpg">
-      <div class="card-frame">
-        <img src="3.jpg" alt="Seemant Pujan 25th Jan 2 pm & Haldi 25th Jan 4 pm" />
-      </div>
-    </section>
-
-    <!-- PAGE 4: Sangeet -->
-    <section class="slide" data-bg="4.jpg">
-      <div class="card-frame">
-        <img src="4.jpg" alt="An Evening of Music — Sangeet 25th Jan 7 pm" />
-      </div>
-    </section>
-
-    <!-- PAGE 5: Shubha Vivah (Muhurat) -->
-    <section class="slide" data-bg="5.jpg">
-      <div class="card-frame">
-        <img src="5.jpg" alt="Shubha Vivah — 26th Jan 6:15 pm Goraj Muhurat" />
-      </div>
-    </section>
-
-    <!-- PAGE 6: Closing Blessings -->
-    <section class="slide" data-bg="6.jpg">
-      <div class="card-frame">
-        <img src="6.jpg" alt="With love and blessings — We Look Forward to Celebrating With You" />
-        <div class="card-cta-bar">
-          <a
-            class="heritage-btn"
-            href="https://www.google.com/maps/search/?api=1&query=Racca's+Green+Square,+Makhmalabad+Road,+Juna+Gangapur+Naka,+Nashik,+Maharashtra"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            Venue Map
-          </a>
-          <button class="heritage-btn" id="saveDateBtn6" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-              <line x1="16" y1="2" x2="16" y2="6"></line>
-              <line x1="8" y1="2" x2="8" y2="6"></line>
-              <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            Add to Calendar
-          </button>
-        </div>
-      </div>
-    </section>
-
+    </div>
   </main>
 
   <script>
-    const deck = document.getElementById('deck');
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const dots = Array.from(document.querySelectorAll('.nav-dot'));
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const fills = Array.from(document.querySelectorAll('.progress-fill'));
+    const tracks = Array.from(document.querySelectorAll('.progress-track'));
+    const chapterLabel = document.getElementById('chapterLabel');
     const ambientBg = document.getElementById('ambientBg');
+    const goldenSheen = document.getElementById('goldenSheen');
+    const startOverlay = document.getElementById('startOverlay');
+    const replayBtn = document.getElementById('replayBtn');
 
-    // Update active slide, dots, and ambient background on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = slides.indexOf(entry.target);
-          slides.forEach((s, i) => s.classList.toggle('active', i === idx));
-          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-          const bg = entry.target.getAttribute('data-bg');
-          if (bg) ambientBg.style.backgroundImage = `url('${bg}')`;
+    const bgMusic = document.getElementById('bgMusic');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playIcon = document.getElementById('playIcon');
+    const muteBtn = document.getElementById('muteBtn');
+    const soundOnIcon = document.getElementById('soundOnIcon');
+    const soundOffIcon = document.getElementById('soundOffIcon');
+
+    const durations = scenes.map((s) => Number(s.getAttribute('data-duration')) || 7500);
+    const cumulativeStarts = [];
+    durations.reduce((acc, d, idx) => {
+      cumulativeStarts[idx] = acc;
+      return acc + d;
+    }, 0);
+    const totalDuration = durations.reduce((a, b) => a + b, 0);
+
+    let currentIdx = 0;
+    let sceneElapsed = 0;
+    let isPlaying = false;
+    let lastTimestamp = null;
+
+    function triggerSheen() {
+      goldenSheen.classList.remove('flash');
+      void goldenSheen.offsetWidth;
+      goldenSheen.classList.add('flash');
+    }
+
+    function showScene(idx, syncAudio = true) {
+      const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
+      scenes.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === clamped) {
+          // Restart CSS keyframe animation cleanly
+          const img = s.querySelector('img');
+          if (img) {
+            img.style.animation = 'none';
+            void img.offsetWidth;
+            img.style.animation = '';
+          }
+          s.classList.add('active');
+        } else if (i === currentIdx && clamped !== currentIdx) {
+          s.classList.add('prev');
         }
       });
-    }, { root: deck, threshold: 0.6 });
 
-    slides.forEach((slide) => observer.observe(slide));
+      currentIdx = clamped;
+      sceneElapsed = 0;
+      replayBtn.classList.remove('visible');
 
-    // Dot click navigation
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const idx = Number(dot.getAttribute('data-index'));
-        slides[idx].scrollIntoView({ behavior: 'smooth' });
+      const title = scenes[currentIdx].getAttribute('data-title');
+      const bg = scenes[currentIdx].getAttribute('data-bg');
+      if (title) chapterLabel.textContent = title;
+      if (bg) ambientBg.style.backgroundImage = `url('${bg}')`;
+
+      fills.forEach((f, i) => {
+        if (i < currentIdx) f.style.width = '100%';
+        else if (i > currentIdx) f.style.width = '0%';
+        else f.style.width = '0%';
       });
+
+      triggerSheen();
+
+      if (syncAudio && bgMusic.readyState >= 1) {
+        const targetSec = cumulativeStarts[currentIdx] / 1000;
+        if (Math.abs(bgMusic.currentTime - targetSec) > 0.4) {
+          bgMusic.currentTime = Math.min(targetSec, Math.max(0, (bgMusic.duration || 45) - 0.2));
+        }
+      }
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      scenes.forEach((s) => s.classList.toggle('paused', !playing));
+      pauseIcon.style.display = playing ? 'block' : 'none';
+      playIcon.style.display = playing ? 'none' : 'block';
+
+      if (playing) {
+        lastTimestamp = performance.now();
+        bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
+    }
+
+    function startPlayback() {
+      startOverlay.classList.add('hidden');
+      showScene(0, true);
+      setPlayingState(true);
+    }
+
+    startOverlay.addEventListener('click', startPlayback);
+
+    playPauseBtn.addEventListener('click', () => {
+      if (replayBtn.classList.contains('visible')) {
+        showScene(0, true);
+        setPlayingState(true);
+        return;
+      }
+      setPlayingState(!isPlaying);
     });
 
-    // Keyboard Up/Down navigation
-    window.addEventListener('keydown', (e) => {
-      const currentIdx = slides.findIndex((s) => s.classList.contains('active'));
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        e.preventDefault();
-        if (currentIdx < slides.length - 1) slides[currentIdx + 1].scrollIntoView({ behavior: 'smooth' });
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        e.preventDefault();
-        if (currentIdx > 0) slides[currentIdx - 1].scrollIntoView({ behavior: 'smooth' });
+    muteBtn.addEventListener('click', () => {
+      bgMusic.muted = !bgMusic.muted;
+      soundOnIcon.style.display = bgMusic.muted ? 'none' : 'block';
+      soundOffIcon.style.display = bgMusic.muted ? 'block' : 'none';
+    });
+
+    document.getElementById('tapPrev').addEventListener('click', () => {
+      if (!startOverlay.classList.contains('hidden')) return;
+      showScene(currentIdx > 0 ? currentIdx - 1 : 0, true);
+      if (!isPlaying) setPlayingState(true);
+    });
+
+    document.getElementById('tapNext').addEventListener('click', () => {
+      if (!startOverlay.classList.contains('hidden')) return;
+      if (currentIdx < scenes.length - 1) {
+        showScene(currentIdx + 1, true);
+        if (!isPlaying) setPlayingState(true);
       }
     });
 
-    // Generate & download .ics calendar file for Jan 25–26, 2027
-    function downloadCalendarInvite() {
-      const icsContent = [
+    tracks.forEach((track) => {
+      track.addEventListener('click', () => {
+        const idx = Number(track.getAttribute('data-idx'));
+        startOverlay.classList.add('hidden');
+        showScene(idx, true);
+        setPlayingState(true);
+      });
+    });
+
+    replayBtn.addEventListener('click', () => {
+      showScene(0, true);
+      setPlayingState(true);
+    });
+
+    // Main 60fps Timeline Loop
+    function tick(now) {
+      if (isPlaying && lastTimestamp !== null) {
+        const dt = now - lastTimestamp;
+        sceneElapsed += dt;
+        const dur = durations[currentIdx];
+        const pct = Math.min(100, (sceneElapsed / dur) * 100);
+        fills[currentIdx].style.width = `${pct}%`;
+
+        if (sceneElapsed >= dur) {
+          if (currentIdx < scenes.length - 1) {
+            showScene(currentIdx + 1, false);
+          } else {
+            // Finished 45-second playback cleanly
+            fills[currentIdx].style.width = '100%';
+            setPlayingState(false);
+            replayBtn.classList.add('visible');
+          }
+        }
+      }
+      lastTimestamp = now;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Swipe Left / Right or Up / Down Support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const frame = document.getElementById('videoFrame');
+    frame.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+
+    frame.addEventListener('touchend', (e) => {
+      if (!startOverlay.classList.contains('hidden')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 || Math.abs(dy) > 45) {
+        if (dx < -45 || dy < -45) {
+          if (currentIdx < scenes.length - 1) showScene(currentIdx + 1, true);
+        } else if (dx > 45 || dy > 45) {
+          if (currentIdx > 0) showScene(currentIdx - 1, true);
+        }
+      }
+    }, { passive: true });
+
+    // Download .ics Calendar Invite
+    document.getElementById('calendarBtn').addEventListener('click', () => {
+      const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
         'PRODID:-//Adwait & Siddhi Wedding//EN',
@@ -500,89 +773,56 @@
         'END:VCALENDAR'
       ].join('\r\n');
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Adwait_Siddhi_Wedding_2027.ics';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Adwait_Siddhi_Wedding_2027.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    }
-
-    document.getElementById('saveDateBtn2').addEventListener('click', downloadCalendarInvite);
-    document.getElementById('saveDateBtn6').addEventListener('click', downloadCalendarInvite);
-
-    // Optional background audio controller (hides automatically if music.mp3 isn't uploaded)
-    const bgMusic = document.getElementById('bgMusic');
-    const audioToggle = document.getElementById('audioToggle');
-    const iconMuted = document.getElementById('iconMuted');
-    const iconPlaying = document.getElementById('iconPlaying');
-    let isPlaying = false;
-
-    bgMusic.addEventListener('error', () => {
-      audioToggle.classList.add('hidden');
-    }, true);
-
-    audioToggle.addEventListener('click', async () => {
-      try {
-        if (!isPlaying) {
-          await bgMusic.play();
-          isPlaying = true;
-          iconMuted.style.display = 'none';
-          iconPlaying.style.display = 'block';
-        } else {
-          bgMusic.pause();
-          isPlaying = false;
-          iconMuted.style.display = 'block';
-          iconPlaying.style.display = 'none';
-        }
-      } catch (err) {
-        audioToggle.classList.add('hidden');
-      }
     });
 
-    // Subtle floating golden dust particles
-    const canvas = document.getElementById('petals-canvas');
+    // Subtle Floating Golden Dust Particles
+    const canvas = document.getElementById('gold-canvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    let dust = [];
 
-    function resizeCanvas() {
+    function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', resize);
+    resize();
 
-    for (let i = 0; i < 28; i++) {
-      particles.push({
+    for (let i = 0; i < 32; i++) {
+      dust.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2.1 + 0.7,
+        r: Math.random() * 2.1 + 0.6,
         vx: (Math.random() - 0.5) * 0.25,
-        vy: Math.random() * 0.35 + 0.15,
-        alpha: Math.random() * 0.45 + 0.15
+        vy: Math.random() * 0.35 + 0.12,
+        alpha: Math.random() * 0.5 + 0.15
       });
     }
 
-    function animateParticles() {
+    function animateDust() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
+      dust.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.y > canvas.height) { p.y = -5; p.x = Math.random() * canvas.width; }
+        if (p.y > canvas.height) { p.y = -4; p.x = Math.random() * canvas.width; }
         if (p.x > canvas.width) p.x = 0;
         if (p.x < 0) p.x = canvas.width;
-
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(232, 211, 176, ${p.alpha})`;
         ctx.fill();
       });
-      requestAnimationFrame(animateParticles);
+      requestAnimationFrame(animateDust);
     }
-    animateParticles();
+    animateDust();
   </script>
 </body>
 </html>
